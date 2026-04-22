@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartStock - Sales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="layout">
+
+    <div class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-name">SmartStock</div>
+        <div class="brand-sub">Inventory System</div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Menu</div>
+        <a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span> Dashboard</a>
+        <a href="products.html" class="nav-link"><span class="nav-icon">📦</span> Products</a>
+        <a href="sales.html" class="nav-link active"><span class="nav-icon">💰</span> Sales</a>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="avatar" id="userAvatar">M</div>
+          <div>
+            <div class="user-name" id="userName">Mohamed</div>
+            <div class="user-role" id="userRole">Owner</div>
+          </div>
+        </div>
+        <button class="logout-btn" id="logoutBtn">
+          <span>🚪</span> Logout
+        </button>
+      </div>
+    </div>
+
+    <div class="main">
+
+      <div class="topbar-mobile">
+        <div class="brand-name">SmartStock</div>
+        <button class="hamburger" id="hamburger">☰</button>
+      </div>
+
+      <div class="topbar">
+        <div>
+          <div class="page-title">Sales</div>
+          <div class="page-sub">Record and track your sales</div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:20px">
+        <div class="panel-header">
+          <div class="panel-title">🛒 Record a Sale</div>
+        </div>
+        <div style="padding:20px">
+          <div class="form-grid">
+            <div class="form-group">
+              <select id="productSelect">
+                <option value="">Select Product</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <input type="number" id="saleQuantity" placeholder="Quantity" />
+            </div>
+          </div>
+          <button class="add-btn" onclick="recordSale()">Record Sale</button>
+        </div>
+      </div>
+
+      <div class="panel">
+       <div class="panel-header">
+            <div class="panel-title">📋 Sales History</div>
+            <div style="display:flex; gap:8px; align-items:center">
+              <span class="badge badge-blue" id="salesCount">0 sales</span>
+              <button class="btn-danger-sm" onclick="clearHistory()">🗑️ Clear History</button>
+            </div>
+          </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Total Price</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="salesTable">
+              <tr><td colspan="4" class="empty-msg">No sales recorded yet 💰</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/sales.js"></script>
+</body>
+</html>

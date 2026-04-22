@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartStock - Products</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="layout">
+
+    <div class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-name">SmartStock</div>
+        <div class="brand-sub">Inventory System</div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Menu</div>
+        <a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span> Dashboard</a>
+        <a href="products.html" class="nav-link active"><span class="nav-icon">📦</span> Products</a>
+        <a href="sales.html" class="nav-link"><span class="nav-icon">💰</span> Sales</a>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="avatar" id="userAvatar">M</div>
+          <div>
+            <div class="user-name" id="userName">Mohamed</div>
+            <div class="user-role" id="userRole">Owner</div>
+          </div>
+        </div>
+        <button class="logout-btn" id="logoutBtn">
+          <span>🚪</span> Logout
+        </button>
+      </div>
+    </div>
+
+    <div class="main">
+
+      <div class="topbar-mobile">
+        <div class="brand-name">SmartStock</div>
+        <button class="hamburger" id="hamburger">☰</button>
+      </div>
+
+      <div class="topbar">
+        <div>
+          <div class="page-title">Products</div>
+          <div class="page-sub">Manage your inventory</div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:20px">
+        <div class="panel-header">
+          <div class="panel-title">➕ Add New Product</div>
+        </div>
+        <div style="padding:20px">
+          <div class="form-grid">
+            <div class="form-group">
+              <input type="text" id="name" placeholder="Product Name" />
+            </div>
+            <div class="form-group">
+              <input type="text" id="category" placeholder="Category" />
+            </div>
+            <div class="form-group">
+              <input type="number" id="quantity" placeholder="Quantity" />
+            </div>
+            <div class="form-group">
+              <input type="number" id="price" placeholder="Price (TND)" />
+            </div>
+            <div class="form-group">
+              <input type="number" id="threshold" placeholder="Low Stock Threshold (default 5)" />
+            </div>
+          </div>
+          <button class="add-btn" onclick="addProduct()">Add Product</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📦 All Products</div>
+          <span class="badge badge-blue" id="productCount">0 products</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTable">
+              <tr><td colspan="5" class="empty-msg">No products yet. Add your first product! 📦</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/products.js"></script>
+</body>
+</html>
