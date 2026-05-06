@@ -32,8 +32,13 @@ overlay.addEventListener('click', () => {
 // Load dashboard
 async function loadDashboard() {
   try {
-    const prodRes = await fetch('/api/products', {
-      headers: { 'Authorization': `Bearer ${token}` }
+    const prodRes = await fetch(`/api/products?nocache=${Date.now()}`, {
+      method: 'GET',
+      cache: 'no-store',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Cache-Control': 'no-cache'
+      }
     });
     const products = await prodRes.json();
 
@@ -61,8 +66,13 @@ async function loadDashboard() {
       `).join('');
     }
 
-    const salesRes = await fetch('/api/sales', {
-      headers: { 'Authorization': `Bearer ${token}` }
+    const salesRes = await fetch(`/api/sales?nocache=${Date.now()}`, {
+      method: 'GET',
+      cache: 'no-store',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Cache-Control': 'no-cache'
+      }
     });
     const sales = await salesRes.json();
 
@@ -93,9 +103,10 @@ async function loadDashboard() {
 
 async function exportCSV() {
   try {
-    const response = await fetch('/api/products', {
-      headers: { 'Authorization': `Bearer ${token}` }
-    });
+   const prodRes = await fetch('/api/products?t=' + Date.now(), {
+  cache: 'no-store',
+  headers: { 'Authorization': `Bearer ${token}` }
+});
     const products = await response.json();
 
     const rows = [
